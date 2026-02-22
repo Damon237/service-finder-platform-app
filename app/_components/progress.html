@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Upload Progress</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .progress-container {
+      margin-top: 10px;
+      width: 100%;
+      max-width: 500px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 style="font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; color: purple">File Upload Progress</h2>
+  <div class="progress-container">
+    <progress id="uploadProgress" value="0" max="100"></progress>
+    <span id="progressText">0%</span>
+  </div>
+
+  <script>
+    // Simulate upload progress (for demonstration only)
+    let progress = 0;
+    const progressBar = document.getElementById('uploadProgress');
+    const progressText = document.getElementById('progressText');
+
+    const interval = setInterval(() => {
+      if (progress >= 100) {
+        clearInterval(interval);
+        progressText.textContent = 'Upload complete!';
+        return;
+      }
+      progress += 5;
+      progressBar.value = progress;
+      progressText.textContent = progress + '%';
+    }, 300);
+  </script>
+
+</body>
+</html>
